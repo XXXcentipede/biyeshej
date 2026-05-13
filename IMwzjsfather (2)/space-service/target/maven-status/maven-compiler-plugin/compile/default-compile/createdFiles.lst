@@ -1,0 +1,4 @@
+com\parking\spaceservice\repository\SpaceRepository.class
+com\parking\spaceservice\service\SpaceService.class
+com\parking\spaceservice\service\impl\SpaceServiceImpl.class
+com\parking\spaceservice\SpaceServiceApplication.class

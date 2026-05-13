@@ -1,0 +1,49 @@
+# 应用基本配置
+spring:
+  application:
+    name: user-service
+  # 数据库配置
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/parking_system?allowPublicKeyRetrieval=true&useSSL=false&useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai&defaultAuthenticationPlugin=mysql_native_password
+    username: root
+    password: 123456
+  # JPA配置
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+  # Spring Cloud Config配置
+  config:
+    import: optional:configserver:http://localhost:8888
+
+# 服务器配置
+
+# JWT配置
+jwt:
+  secret: parking-system-secret-key-2025
+  expiration: 3600000
+server:
+  port: 8081
+  servlet:
+    context-path: /
+
+# Eureka服务注册配置
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
+    instance-id: ${spring.cloud.client.ip-address}:${server.port}
+
+# 日志配置
+logging:
+  level:
+    com.parking: debug
+  pattern:
+    console: '%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{50} - %msg%n'
+    file: '%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{50} - %msg%n'

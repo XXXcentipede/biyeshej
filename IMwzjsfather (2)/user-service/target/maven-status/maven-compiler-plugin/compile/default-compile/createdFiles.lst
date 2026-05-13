@@ -1,0 +1,5 @@
+com\parking\userservice\controller\UserController.class
+com\parking\userservice\service\impl\UserServiceImpl.class
+com\parking\userservice\service\UserService.class
+com\parking\userservice\repository\UserRepository.class
+com\parking\userservice\UserServiceApplication.class

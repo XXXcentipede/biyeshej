@@ -1,0 +1,39 @@
+server:
+  port: 8888  # 配置中心端口
+
+spring:
+  application:
+    name: config-server  # 服务名称
+  cloud:
+    config:
+      server:
+        git:
+          uri: https://github.com/your-repo/parking-system-config  # 配置文件的Git仓库地址
+          search-paths: config  # 配置文件存放目录
+          username: your-username  # Git仓库用户名
+          password: your-password  # Git仓库密码
+          default-label: main  # 默认分支
+        native:
+          search-locations: classpath:/config  # 本地配置文件目录（开发环境使用）
+
+# Eureka配置
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:8761/eureka/  # Eureka Server地址
+  instance:
+    prefer-ip-address: true  # 优先使用IP地址注册
+    instance-id: ${spring.cloud.client.ip-address}:${server.port}  # 实例ID
+
+# actuator监控配置
+management:
+  endpoints:
+    web:
+      exposure:
+        include: '*'  # 暴露所有端点
+  endpoint:
+    health:
+      show-details: always  # 显示详细健康信息
+
+# 激活本地配置（开发环境使用）
+spring.profiles.active: native

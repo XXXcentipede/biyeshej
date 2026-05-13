@@ -1,0 +1,29 @@
+server:
+  port: 8761  # Eureka服务注册中心端口
+
+spring:
+  application:
+    name: eureka-server  # 服务名称
+
+# Eureka配置
+eureka:
+  instance:
+    hostname: localhost  # 服务主机名
+  client:
+    registerWithEureka: false  # 是否将自身注册到Eureka Server，默认为true
+    fetchRegistry: false  # 是否从Eureka Server获取注册信息，默认为true
+    serviceUrl:
+      defaultZone: http://${eureka.instance.hostname}:${server.port}/eureka/  # Eureka Server地址
+  server:
+    enableSelfPreservation: false  # 关闭自我保护模式
+    evictionIntervalTimerInMs: 30000  # 清理无效节点的时间间隔，单位毫秒
+
+#  actuator监控配置
+management:
+  endpoints:
+    web:
+      exposure:
+        include: '*'  # 暴露所有端点
+  endpoint:
+    health:
+      show-details: always  # 显示详细健康信息
